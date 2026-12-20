@@ -32,8 +32,10 @@ on:
         type: "string"
 
 jobs:
+  # The inputs are empty on pull_request and push, which do not apply their
+  # defaults, so each falls back to its default here
   coding-standards:
-    name: "Coding Standards (PHP: ${{ inputs.php-version }})"
+    name: "Coding Standards (PHP: ${{ inputs.php-version || '8.4' }})"
     runs-on: "ubuntu-22.04"
 
     steps:
@@ -45,7 +47,7 @@ jobs:
         with:
           coverage: "none"
           ini-file: development
-          php-version: "${{ inputs.php-version }}"
+          php-version: "${{ inputs.php-version || '8.4' }}"
           tools: "cs2pr"
 
       - name: "Set COMPOSER_ROOT_VERSION"
@@ -56,8 +58,8 @@ jobs:
       - name: "Install dependencies with Composer"
         uses: "ramsey/composer-install@v3"
         with:
-          dependency-versions: "${{ inputs.composer-dependency-versions }}"
-          composer-options: "${{ inputs.composer-options }}"
+          dependency-versions: "${{ inputs.composer-dependency-versions || 'highest' }}"
+          composer-options: "${{ inputs.composer-options || '--prefer-dist' }}"
 
       - name: "Run PHP_CodeSniffer"
         run: |
