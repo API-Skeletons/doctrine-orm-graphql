@@ -94,11 +94,14 @@ The S3Url class would look something like this:
          * This library does not hydrate using the hydrator but this method is required
          * @param mixed[]|null $data
          */
-        public function hydrate(mixed $value, array|null $data): mixed
+        public function hydrate(mixed $value, array|null $data = null): mixed
         {
             return $value;
         }
     }
+
+``$data`` must default to ``null`` with laminas-hydrator 5, which
+doctrine-laminas-hydrator 4 uses.  The default works with laminas-hydrator 4 as well.
 
 Then add the hydratorStrategy to the entity field you wish to custom extract.
 

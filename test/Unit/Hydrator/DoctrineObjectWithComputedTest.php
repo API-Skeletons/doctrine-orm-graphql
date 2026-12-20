@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ApiSkeletonsTest\Doctrine\ORM\GraphQL\Unit\Hydrator;
 
+use ApiSkeletons\Doctrine\ORM\GraphQL\Exception\Hydrator as HydratorException;
 use ApiSkeletons\Doctrine\ORM\GraphQL\Hydrator\DoctrineObjectWithComputed;
 use ApiSkeletonsTest\Doctrine\ORM\GraphQL\Entity\Album;
 use ApiSkeletonsTest\Doctrine\ORM\GraphQL\Entity\Artist;
@@ -316,5 +317,41 @@ class DoctrineObjectWithComputedTest extends TestCase
         $this->assertSame('Unreleased', $result['title']);
         $this->assertArrayNotHasKey('id', $result);
         $this->assertArrayNotHasKey('trackCount', $result);
+    }
+
+    /**
+     * A strategy is returned as it was added, not as it is wrapped for the
+     * Doctrine hydrator
+     */
+    public function testGetStrategyReturnsTheStrategyAsAdded(): void
+    {
+        $strategy = new PrefixFieldName();
+
+        $this->assertFalse($this->hydrator->hasStrategy('name'));
+
+        $this->hydrator->addStrategy('name', $strategy);
+
+        $this->assertTrue($this->hydrator->hasStrategy('name'));
+        $this->assertSame($strategy, $this->hydrator->getStrategy('name'));
+    }
+
+    public function testGetStrategyOfAFieldWithoutOneThrows(): void
+    {
+        $this->expectException(HydratorException::class);
+        $this->expectExceptionMessage('No strategy is added for field name.');
+
+        $this->hydrator->getStrategy('name');
+    }
+
+    /**
+     * Hydrating is passed on to the Doctrine hydrator
+     */
+    public function testHydrate(): void
+    {
+        $hydrator = new DoctrineObjectWithComputed($this->getEntityManager(), true);
+        $artist   = new Artist();
+
+        $this->assertSame($artist, $hydrator->hydrate(['name' => 'Phish'], $artist));
+        $this->assertSame('Phish', $artist->getName());
     }
 }

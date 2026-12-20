@@ -38,7 +38,7 @@ final class ToString implements Strategy
      * @codeCoverageIgnore
      */
     #[Override]
-    public function hydrate(mixed $value, array|null $data): string|null
+    public function hydrate(mixed $value, array|null $data = null): string|null
     {
         if ($value === null) {
             return $value;
