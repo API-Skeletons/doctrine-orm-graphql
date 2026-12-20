@@ -78,7 +78,7 @@ final class ResolveCollectionFactory
 
             // If an alias map exists, check for an alias
             $targetCollectionName = $info->fieldName;
-            if (in_array($info->fieldName, $this->entityTypeContainer->get($entityClassName)->getExtractionMap())) {
+            if (in_array($info->fieldName, $this->entityTypeContainer->get($entityClassName)->getExtractionMap(), true)) {
                 $targetCollectionName = array_flip($this->entityTypeContainer
                     ->get($entityClassName)->getExtractionMap())[$info->fieldName] ?? $info->fieldName;
             }

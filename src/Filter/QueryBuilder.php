@@ -46,13 +46,14 @@ final class QueryBuilder
      */
     private const string LIKE_ESCAPE = '!';
 
-    // datetime_utc and datetime_utc_immutable are DBAL 4 types
+    // datetime_utc and datetime_utc_immutable are DBAL 4 types.  The mutable
+    // types are named, not taken from Types, whose constants DBAL 4.6 deprecates
     private const array MUTABLE_TYPES = [
-        Types::DATE_MUTABLE,
-        Types::DATETIME_MUTABLE,
+        'date',
+        'datetime',
         'datetime_utc',
-        Types::DATETIMETZ_MUTABLE,
-        Types::TIME_MUTABLE,
+        'datetimetz',
+        'time',
     ];
 
     private const array IMMUTABLE_TYPES = [

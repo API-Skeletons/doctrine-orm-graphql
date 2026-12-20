@@ -18,6 +18,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[GraphQL\Entity(group: 'RepositoryBatchArray')]
 #[GraphQL\Entity(group: 'RepositoryIntersection')]
 #[GraphQL\Entity(group: 'RepositoryBuiltin')]
+#[GraphQL\Entity(group: 'RepositorySelf')]
 #[GraphQL\Entity(group: 'RepositoryAccepted')]
 #[GraphQL\Entity(group: 'RepositoryPrivate')]
 #[GraphQL\Entity(group: 'RepositoryBatchOnEntity')]

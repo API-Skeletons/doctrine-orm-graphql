@@ -11,6 +11,7 @@ use ArrayObject;
  * before it is converted to a GraphQL type
  *
  * @extends ArrayObject<string, mixed>
+ * @psalm-capabilities read-props|write-this-props
  */
 final class Definition extends ArrayObject
 {

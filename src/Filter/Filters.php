@@ -7,6 +7,7 @@ namespace ApiSkeletons\Doctrine\ORM\GraphQL\Filter;
 use ApiSkeletons\Doctrine\ORM\GraphQL\Filter\InputObjectType\Between;
 use ApiSkeletons\Doctrine\ORM\GraphQL\Type\SortDirection;
 use ApiSkeletons\Doctrine\ORM\GraphQL\Type\TypeContainer;
+use GraphQL\Type\Definition\InputType;
 use GraphQL\Type\Definition\ScalarType;
 use GraphQL\Type\Definition\Type;
 
@@ -62,6 +63,8 @@ enum Filters: string
 
     /**
      * Fetch the GraphQL type for the filter of a field of the scalar type
+     *
+     * @return Type&InputType
      */
     public function type(ScalarType $type, TypeContainer $typeContainer): Type
     {

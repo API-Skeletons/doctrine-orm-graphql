@@ -70,7 +70,7 @@ final class HydratorContainer extends Container
                 $fields = [...$entityMetadata->fields, ...$entityMetadata->associations];
                 foreach ($fields as $fieldName => $fieldMetadata) {
                     $implements = class_implements($fieldMetadata->hydratorStrategy);
-                    if (! in_array(StrategyInterface::class, $implements !== false ? $implements : [])) {
+                    if (! in_array(StrategyInterface::class, $implements !== false ? $implements : [], true)) {
                         throw new HydratorException(
                             'Hydrator strategy ' . $fieldMetadata->hydratorStrategy . ' for field ' . $fieldName
                             . ' of entity ' . $entity->getEntityClass() . ' must implement ' . StrategyInterface::class,

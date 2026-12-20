@@ -11,6 +11,7 @@
     ],
     "require": {
         "php": "^8.4",
+        "ext-filter": "*",
         "doctrine/orm": "^2.20.9 || ^3.0",
         "doctrine/doctrine-laminas-hydrator": "^3.2",
         "doctrine/inflector": "^2.0.4",
@@ -22,7 +23,7 @@
         "doctrine/coding-standard": "^14.0",
         "doctrine/dbal": "^3.1 || ^4.0",
         "phpunit/phpunit": "^13.0",
-        "vimeo/psalm": "^6.16.1",
+        "vimeo/psalm": "^7.0",
         "symfony/cache": "^7.0 || ^8.0",
         "php-parallel-lint/php-parallel-lint": "^1.4",
         "phpstan/phpstan": "^2.1.51",

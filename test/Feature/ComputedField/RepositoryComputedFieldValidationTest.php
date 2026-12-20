@@ -57,6 +57,10 @@ class RepositoryComputedFieldValidationTest extends TestCase
                 'RepositoryIntersection',
                 'Computed field "intersection"' . self::REPOSITORY . ' is of method intersection' . $entity,
             ],
+            'the repository itself' => [
+                'RepositorySelf',
+                'Computed field "itself"' . self::REPOSITORY . ' is of method itself' . $entity,
+            ],
             'a scalar' => [
                 'RepositoryBuiltin',
                 'Computed field "builtin"' . self::REPOSITORY . ' is of method builtin' . $entity,

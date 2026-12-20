@@ -510,6 +510,13 @@ final class MetadataFactory
                 continue;
             }
 
+            /**
+             * PHP 8.4 names self or parent so, not by its class, and is_a() is
+             * false for it, rightly: a repository or its parent is never the
+             * entity or a Collection
+             *
+             * @psalm-suppress ArgumentTypeCoercion
+             */
             $accepts = $member->isBuiltin()
                 ? in_array($member->getName(), ['mixed', 'object', ...($class === Collection::class ? ['iterable'] : [])], true)
                 : is_a($class, $member->getName(), true);
@@ -989,7 +996,7 @@ final class MetadataFactory
     private function getDefaultStrategy(string|null $fieldType): string
     {
         // Set default strategy based on field type
-        if (in_array($fieldType, ['tinyint', 'smallint', 'integer', 'int'])) {
+        if (in_array($fieldType, ['tinyint', 'smallint', 'integer', 'int'], true)) {
             return Strategy\ToInteger::class;
         }
 

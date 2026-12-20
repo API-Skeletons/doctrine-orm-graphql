@@ -155,8 +155,8 @@ final class DoctrineObjectWithComputed extends DoctrineObject
             // or value already present in the extracted data)
             if (
                 array_key_exists($dataFieldName, $data)
-                || in_array($getter, $methods)
-                || in_array($isser, $methods)
+                || in_array($getter, $methods, true)
+                || in_array($isser, $methods, true)
             ) {
                 continue;
             }
