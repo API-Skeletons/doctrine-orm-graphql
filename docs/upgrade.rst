@@ -2,6 +2,47 @@
 Upgrade from previous versions
 ==============================
 
+14.1 to 14.2
+============
+
+doctrine-laminas-hydrator 4 is supported
+----------------------------------------
+
+``doctrine/doctrine-laminas-hydrator`` 4 is supported as well as 3.2 or
+higher.  Composer installs it, with ``laminas/laminas-hydrator`` 5 and, on PHP
+8.4 or higher, ``doctrine/collections`` 3, unless your other packages require
+the earlier versions.
+
+A custom strategy's ``hydrate()`` must default ``$data`` to ``null``
+--------------------------------------------------------------------
+
+laminas-hydrator 5 declares ``hydrate(mixed $value, ?array $data = null): mixed``
+on ``Laminas\Hydrator\Strategy\StrategyInterface``.  A strategy of yours whose
+``$data`` has no default is a fatal error with laminas-hydrator 5.  Give it
+the default, which works with laminas-hydrator 4 as well:
+
+.. code-block:: php
+
+    public function hydrate(mixed $value, array|null $data = null): mixed
+
+To keep laminas-hydrator 4 instead, require it in your own ``composer.json``:
+
+.. code-block:: bash
+
+    composer require laminas/laminas-hydrator:^4
+
+The hydrator wraps ``DoctrineObject`` rather than extending it
+--------------------------------------------------------------
+
+``DoctrineObject`` is ``final`` in doctrine-laminas-hydrator 4, so
+``ApiSkeletons\Doctrine\ORM\GraphQL\Hydrator\DoctrineObjectWithComputed``, the
+hydrator ``HydratorContainer`` gives for each entity, no longer extends it.  It
+implements ``Laminas\Hydrator\HydratorInterface`` and has ``addStrategy()``,
+``hasStrategy()``, ``getStrategy()``, ``addFilter()``, ``setNamingStrategy()``
+and ``extractValue()``.  Code which treats it as a ``DoctrineObject``, or calls
+other methods of ``DoctrineObject`` on it, must change.  What it extracts is
+unchanged.
+
 13.x to 14.0
 ============
 

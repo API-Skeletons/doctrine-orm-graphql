@@ -39,7 +39,7 @@ final class ToInteger implements Strategy
      * @codeCoverageIgnore
      */
     #[Override]
-    public function hydrate(mixed $value, array|null $data): mixed
+    public function hydrate(mixed $value, array|null $data = null): mixed
     {
         if ($value === null) {
             return $value;

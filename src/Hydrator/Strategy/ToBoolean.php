@@ -37,7 +37,7 @@ final class ToBoolean implements Strategy
      * @codeCoverageIgnore
      */
     #[Override]
-    public function hydrate(mixed $value, array|null $data): bool|null
+    public function hydrate(mixed $value, array|null $data = null): bool|null
     {
         if ($value === null) {
             return $value;

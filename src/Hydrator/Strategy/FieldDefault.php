@@ -29,7 +29,7 @@ final class FieldDefault implements Strategy
      * @codeCoverageIgnore
      */
     #[Override]
-    public function hydrate(mixed $value, array|null $data): mixed
+    public function hydrate(mixed $value, array|null $data = null): mixed
     {
         return $value;
     }
