@@ -7,7 +7,9 @@ namespace ApiSkeletons\Doctrine\ORM\GraphQL\Filter\InputObjectType;
 use ApiSkeletons\Doctrine\ORM\GraphQL\Filter\Filters;
 use ApiSkeletons\Doctrine\ORM\GraphQL\Type\TypeContainer;
 use GraphQL\Type\Definition\InputObjectType;
+use GraphQL\Type\Definition\InputType;
 use GraphQL\Type\Definition\ScalarType;
+use GraphQL\Type\Definition\Type;
 
 use function md5;
 use function serialize;
@@ -27,7 +29,7 @@ class Field extends InputObjectType
     ) {
         $fields = self::filterFields($typeContainer, $type, $allowedFilters);
 
-        parent::__construct([ // @phpstan-ignore argument.type
+        parent::__construct([
             'name' => self::nameFor($type, $allowedFilters),
             'description' => 'Field filters',
             'fields' => static fn () => $fields,
@@ -39,7 +41,7 @@ class Field extends InputObjectType
      *
      * @param Filters[] $allowedFilters
      *
-     * @return array<string, array<string, mixed>>
+     * @return array<string, array{name: string, type: Type&InputType, description: string}>
      */
     public static function filterFields(TypeContainer $typeContainer, ScalarType $type, array $allowedFilters): array
     {
@@ -64,6 +66,7 @@ class Field extends InputObjectType
      */
     public static function nameFor(ScalarType $type, array $allowedFilters): string
     {
+        /** @psalm-suppress WeakHash The hash names a GraphQL type, so it must not change; it is not for security */
         return 'Filters_' . $type->name() . '_' . substr(md5(serialize($allowedFilters)), 0, 8);
     }
 }

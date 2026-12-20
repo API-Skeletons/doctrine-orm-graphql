@@ -7,9 +7,9 @@ namespace ApiSkeletons\Doctrine\ORM\GraphQL\Cache;
 use Doctrine\ORM\Query;
 
 use function count;
+use function hash;
 use function implode;
 use function is_array;
-use function md5;
 use function serialize;
 
 /**
@@ -130,6 +130,6 @@ final class QueryResultCache
             $normalizedParams[$param->getName()] = $query->processParameterValue($param->getValue());
         }
 
-        return md5($sql . serialize($normalizedParams));
+        return hash('xxh128', $sql . serialize($normalizedParams));
     }
 }

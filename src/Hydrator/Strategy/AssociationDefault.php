@@ -23,7 +23,10 @@ final class AssociationDefault implements
 {
     private string|null $collectionName = null;
 
-    /** @var ClassMetadata<object>|null */
+    /**
+     * @psalm-var ClassMetadata|null
+     * @phpstan-var ClassMetadata<object>|null
+     */
     private ClassMetadata|null $metadata = null;
 
     private object|null $object = null;
@@ -61,14 +64,20 @@ final class AssociationDefault implements
         return $this->collectionName;
     }
 
-    /** @param ClassMetadata<object> $classMetadata */
+    /**
+     * @psalm-param ClassMetadata $classMetadata
+     * @phpstan-param ClassMetadata<object> $classMetadata
+     */
     #[Override]
     public function setClassMetadata(ClassMetadata $classMetadata): void
     {
         $this->metadata = $classMetadata;
     }
 
-    /** @return ClassMetadata<object> */
+    /**
+     * @psalm-return ClassMetadata
+     * @phpstan-return ClassMetadata<object>
+     */
     #[Override]
     public function getClassMetadata(): ClassMetadata
     {

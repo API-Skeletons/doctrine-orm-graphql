@@ -73,6 +73,13 @@ class RepositoryInvalidRepository extends EntityRepository
         return 1;
     }
 
+    /** The repository itself */
+    #[GraphQL\ComputedField(type: 'int', group: 'RepositorySelf')]
+    public function itself(self $repository): int
+    {
+        return 1;
+    }
+
     /** A scalar */
     #[GraphQL\ComputedField(type: 'int', group: 'RepositoryBuiltin')]
     public function builtin(int $entity): int

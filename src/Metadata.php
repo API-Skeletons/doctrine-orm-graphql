@@ -25,6 +25,8 @@ use function var_export;
  * format.  A driver rejects cached metadata built with another config.
  *
  * @extends ArrayObject<string, mixed>
+ * @psalm-suppress ImmutableDependency ArrayObject is limited to reading properties and
+ *                  writing its own, but this class throws exceptions
  */
 final class Metadata extends ArrayObject
 {

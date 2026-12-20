@@ -15,6 +15,8 @@ use Closure;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManager;
 use GraphQL\Type\Definition\InputObjectType as GraphQLInputObjectType;
+use GraphQL\Type\Definition\InputType;
+use GraphQL\Type\Definition\ListOfType;
 use GraphQL\Type\Definition\NonNull;
 use GraphQL\Type\Definition\ScalarType;
 use GraphQL\Type\Definition\Type;
@@ -94,7 +96,7 @@ final class FilterFactory
         if ($associationMetadata !== null) {
             $excludeFilters = Filters::fromArray($associationMetadata->excludeFilters);
             $allowedFilters = array_filter($allowedFilters, static function ($value) use ($excludeFilters) {
-                return ! in_array($value, $excludeFilters);
+                return ! in_array($value, $excludeFilters, true);
             });
         }
 
@@ -129,7 +131,7 @@ final class FilterFactory
      *
      * @param Filters[] $allowedFilters
      *
-     * @return array<string, mixed[]>
+     * @return array<string, array{name: string, type: Type&InputType, description: string}>
      */
     private function filterFields(Entity $targetEntity, array $allowedFilters): array
     {
@@ -145,8 +147,8 @@ final class FilterFactory
      * gives.  The function is given the filter type itself, as a branch type's
      * _or is a list of itself.
      *
-     * @param array<string, mixed[]>                                  $fields
-     * @param Closure(GraphQLInputObjectType): GraphQLInputObjectType $branch
+     * @param array<string, array{name: string, type: Type&InputType, description: string}> $fields
+     * @param Closure(GraphQLInputObjectType): GraphQLInputObjectType                       $branch
      */
     private function filterType(string $name, array $fields, Closure $branch): GraphQLInputObjectType
     {
@@ -154,13 +156,13 @@ final class FilterFactory
             ->newLazyGhost(static function (GraphQLInputObjectType $object) use ($name, $fields, $branch): void {
                 $fields[QueryBuilder::OR] = [
                     'name' => QueryBuilder::OR,
-                    'type' => static fn (): Type => Type::listOf(Type::nonNull($branch($object))),
+                    'type' => static fn (): ListOfType => Type::listOf(Type::nonNull($branch($object))),
                     'description' => 'Filters any of which a row matches; the filters of each are all matched',
                 ];
 
                 /** @psalm-suppress PossiblyInvalidArgument */
                 /** @psalm-suppress DirectConstructorCall */
-                $object->__construct([ // @phpstan-ignore argument.type
+                $object->__construct([
                     'name' => $name,
                     'fields' => static fn () => $fields,
                 ]);
@@ -172,7 +174,7 @@ final class FilterFactory
      *
      * @param Filters[] $allowedFilters
      *
-     * @return array<string, mixed[]>
+     * @return array<string, array{name: string, type: Type&InputType, description: string}>
      */
     protected function addFields(Entity $targetEntity, array $allowedFilters): array
     {
@@ -207,7 +209,7 @@ final class FilterFactory
                 $fieldAllowedFilters = array_filter(
                     $allowedFilters,
                     static function ($value) use ($fieldExcludeFilters) {
-                        return ! in_array($value, $fieldExcludeFilters);
+                        return ! in_array($value, $fieldExcludeFilters, true);
                     },
                 );
             }
@@ -239,7 +241,7 @@ final class FilterFactory
      *
      * @param Filters[] $allowedFilters
      *
-     * @return array<string, mixed[]>
+     * @return array<string, array{name: string, type: Type&InputType, description: string}>
      */
     protected function addAssociations(Entity $targetEntity, array $allowedFilters): array
     {
@@ -312,7 +314,7 @@ final class FilterFactory
      *
      * @param Filters[] $allowedFilters
      *
-     * @return array<string, mixed[]>
+     * @return array<string, array{name: string, type: Type&InputType, description: string}>
      */
     protected function addComputedFields(Entity $targetEntity, array $allowedFilters): array
     {
@@ -377,7 +379,8 @@ final class FilterFactory
     ): GraphQLInputObjectType {
         $filters  = array_values($filters);
         $baseName = $targetEntity->getTypeName() . '_' . $fieldName;
-        $name     = 'Filters_' . $baseName . '_' . substr(md5(serialize($filters)), 0, 8);
+        /** @psalm-suppress WeakHash The hash names a GraphQL type, so it must not change; it is not for security */
+        $name = 'Filters_' . $baseName . '_' . substr(md5(serialize($filters)), 0, 8);
 
         if ($this->typeContainer->has($name)) {
             $filterType = $this->typeContainer->get($name);
@@ -413,7 +416,7 @@ final class FilterFactory
             'description' => 'The arguments of the computed field, for its filters',
         ];
 
-        $filterType = new GraphQLInputObjectType([ // @phpstan-ignore argument.type
+        $filterType = new GraphQLInputObjectType([
             'name' => $name,
             'description' => 'Computed field filters',
             'fields' => static fn () => $fields,
@@ -478,7 +481,7 @@ final class FilterFactory
                 'ID',
                 'Int',
                 'Integer',
-            ])
+            ], true)
             || in_array($fieldType, ['bigint', 'decimal', 'number'], true)
         ) {
             $filterCollection->removeElement(Filters::CONTAINS);
@@ -497,7 +500,7 @@ final class FilterFactory
             in_array($type->name(), [
                 'String',
                 'Text',
-            ])
+            ], true)
         ) {
             $filterCollection->removeElement(Filters::LT);
             $filterCollection->removeElement(Filters::LTE);
@@ -514,7 +517,7 @@ final class FilterFactory
                 'DateTimeTZImmutable',
                 'Time',
                 'TimeImmutable',
-            ])
+            ], true)
         ) {
             $filterCollection->removeElement(Filters::CONTAINS);
             $filterCollection->removeElement(Filters::STARTSWITH);

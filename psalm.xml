@@ -14,4 +14,29 @@
             <directory name="vendor" />
         </ignoreFiles>
     </projectFiles>
+
+    <issueHandlers>
+        <!-- webonyx sets these properties of its own lazily, not in its constructors -->
+        <PropertyNotSetInConstructor>
+            <errorLevel type="suppress">
+                <referencedProperty name="GraphQL\Error\Error::$locations" />
+                <referencedProperty name="GraphQL\Type\Definition\InputObjectType::$fields" />
+                <referencedProperty name="GraphQL\Type\Definition\EnumType::$values" />
+                <referencedProperty name="GraphQL\Type\Definition\EnumType::$nameLookup" />
+                <referencedProperty name="GraphQL\Type\Definition\EnumType::$valueLookup" />
+            </errorLevel>
+        </PropertyNotSetInConstructor>
+
+        <!--
+            DBAL 4.6 deprecates the static type registry for the connection's
+            type provider, which DBAL 3 does not have.  Remove this when DBAL 3
+            is no longer supported.
+        -->
+        <DeprecatedMethod>
+            <errorLevel type="suppress">
+                <referencedMethod name="Doctrine\DBAL\Types\Type::getType" />
+                <referencedMethod name="Doctrine\DBAL\Types\Type::hasType" />
+            </errorLevel>
+        </DeprecatedMethod>
+    </issueHandlers>
 </psalm>

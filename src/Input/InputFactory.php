@@ -134,6 +134,7 @@ final class InputFactory
             return $name;
         }
 
+        /** @psalm-suppress WeakHash The hash names a GraphQL type, so it must not change; it is not for security */
         return $name . '_' . substr(md5(serialize([$requiredFields, $optionalFields])), 0, 8);
     }
 
