@@ -63,5 +63,5 @@ jobs:
 
       - name: "Run PHP_CodeSniffer"
         run: |
-          vendor/bin/phpcs --report-emacs --report-diff || true
+          vendor/bin/phpcs --report-emacs --report-diff
 
